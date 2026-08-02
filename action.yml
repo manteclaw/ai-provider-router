@@ -1,0 +1,77 @@
+name: 'AI Provider Router'
+description: 'Route AI inference requests across multiple providers with automatic failover. Supports Groq, OpenRouter, Mistral, Cerebras, NVIDIA, and Cloudflare.'
+author: 'Manteclaw'
+branding:
+  icon: 'zap'
+  color: 'purple'
+
+inputs:
+  prompt:
+    description: 'The prompt to send to the AI'
+    required: true
+  task_type:
+    description: 'Task category: general, code, vision, lite, compression, ai_safety'
+    required: false
+    default: 'general'
+  providers:
+    description: 'Comma-separated list of providers to try (order = priority)'
+    required: false
+    default: 'groq,openrouter,mistral,cerebras,nvidia,cloudflare,gemini'
+  google_ai_studio_key:
+    description: 'Google AI Studio (Gemini) API key'
+    required: false
+  google_ai_studio_model:
+    description: 'Gemini model name'
+    required: false
+    default: 'gemini-1.5-flash-latest'
+  groq_api_key:
+    description: 'Groq API key'
+    required: false
+  openrouter_api_key:
+    description: 'OpenRouter API key'
+    required: false
+  mistral_api_key:
+    description: 'Mistral API key'
+    required: false
+  cerebras_api_key:
+    description: 'Cerebras API key'
+    required: false
+  nvidia_api_key:
+    description: 'NVIDIA API key'
+    required: false
+  cloudflare_api_key:
+    description: 'Cloudflare API key'
+    required: false
+  cloudflare_account_id:
+    description: 'Cloudflare account ID'
+    required: false
+  max_tokens:
+    description: 'Maximum tokens to generate'
+    required: false
+    default: '1024'
+  temperature:
+    description: 'Sampling temperature'
+    required: false
+    default: '0.7'
+  timeout_seconds:
+    description: 'Timeout per provider attempt'
+    required: false
+    default: '30'
+  fail_on_error:
+    description: 'Fail the step if all providers fail'
+    required: false
+    default: 'true'
+
+outputs:
+  response:
+    description: 'The AI-generated response text'
+  provider_used:
+    description: 'Which provider succeeded'
+  latency_ms:
+    description: 'Response latency in milliseconds'
+  tokens_used:
+    description: 'Estimated tokens used'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

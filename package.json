@@ -1,0 +1,22 @@
+{
+  "name": "ai-provider-router",
+  "version": "1.0.0",
+  "description": "Multi-provider AI inference with automatic failover",
+  "main": "index.js",
+  "scripts": {
+    "build": "ncc build index.js -o dist",
+    "test": "node index.js"
+  },
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.1"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manteclaw/ai-provider-router.git"
+  }
+}
